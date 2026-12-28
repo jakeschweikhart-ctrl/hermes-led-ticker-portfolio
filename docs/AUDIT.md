@@ -1,0 +1,21 @@
+# Portfolio publication audit
+
+**Publication scope:** owner-approved standalone portfolio companion. This is an original reduced simulation rather than a redacted copy of the private implementation. No private repository history, deployment files, assets, data, physical installation details, network configuration or dependencies were copied. The demonstration includes original source, public Cincinnati-area company symbols with invented percentage changes, real Cincinnati sports team names with invented example scores, a generic event, source comments, and an original generated SVG/PNG and original pixel-art ambient scenes.
+
+## Verification
+
+- Python unittest: all 18 passed, including the four Flask integration tests. Flask 3.1.3 and its dependencies were obtained as official PyPI wheels, checked for archive integrity, safe paths and recorded file hashes, and installed into an isolated temporary test directory. This is an intake check, not a malware guarantee.
+- Standard-library local HTTP preview route tests passed: HTML page, valid JSON request, invalid JSON, unsupported mode, oversized body, missing route.
+- Core tests passed: all six frame modes, synthetic feeds, injected clock, zero-clamped countdown, scroll movement, malformed configurations, playlist wrap, invalid time, SVG generation and deterministic shared-model offline export.
+- Node JavaScript syntax check passed. The generated standalone HTML's actual script was executed under a mock DOM/Canvas; regression assertions passed including moving market and short-message coordinates at distinct timestamps, pause/resume, countdown decrease with a controlled clock, reset, zero clamp, input validation, offline badge, control re-enable and deterministic changes across each ambient scene, including pause/resume. Bounded Canvas rectangles were checked, then captured at separate times for visual review as a contact sheet; this proves the drawing commands change, not browser GPU performance. The harness forbids network requests. The first iteration did not scroll short strings or offer a running standalone timer; those are now explicitly tested.
+- PNG rendered from the actual Python-generated SVG with Inkscape and reviewed visually. The PNG metadata was stripped and verified empty; no external image assets were used. This is an illustrated overview, not a hardware or browser screenshot.
+- Browser visual smoke test remains unavailable: the installed Chromium wrapper has no executable and the cloud browser could not connect to the local-only test server. Real-browser interaction, actual GPU rendering, and cross-browser behavior were not verified.
+- The optional Flask adapter was exercised locally with the Flask test client. No external data API calls, deployment, or physical hardware tests were undertaken. Flask is the only declared third-party direct dependency; dependency tree/version-specific vulnerability status was not independently verified. The default standard-library demo has no third-party packages; the HTML export requires only a browser.
+- The companion uses its own clean isolated Git history, neutral author metadata and no remote. Original private history is absent.
+- Tracked files and all companion history checked for credential-shaped strings, private keys, key assignments, email addresses, personal network ranges, private filesystem paths and external URLs. Expected URI references include the SVG XML namespace, local loopback demo URL, and official public provider documentation links. None is called by the offline export. Generated HTML uses literal synthetic numerical data only.
+- No third-party assets or copied source code included. Fonts are selected by generic browser/system family, not redistributed. No open-source license selected; owner decides whether and under what terms publication is authorized.
+- This audit is scoped to the exported companion; it is not an audit of the private project's complete history or device and is not a guarantee of security. Keep the private repository private.
+
+## Pre-publication owner review
+
+The owner approved public portfolio review without an open-source license. The final publication tree and metadata must be scanned before upload. Do not import private project history, private issues, or deployment artifacts into this companion.
